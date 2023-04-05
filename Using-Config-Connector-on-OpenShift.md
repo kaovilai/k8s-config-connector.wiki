@@ -3,6 +3,7 @@ Pre-requisites:
 - gsutil: https://cloud.google.com/storage/docs/gsutil_install
 - kubectl: https://kubernetes.io/docs/tasks/tools/install-kubectl/
 - gcloud: https://cloud.google.com/sdk/docs/install
+- oc: https://access.redhat.com/documentation/en-us/openshift_container_platform/4.12/html-single/cli_tools/index#installing-openshift-cli
 
 Install ConfigConnector, the following steps are based on the official documentation:
 https://cloud.google.com/config-connector/docs/how-to/install-other-kubernetes#installing
