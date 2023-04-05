@@ -70,7 +70,7 @@ roleRef:
 ```
 
 ### Create OpenShift SCC for ConfigConnector
-Without modifying ConfigConnector Operator container images, it deploys a workload uses 1000 UID by default which is disallowed on OpenShift. We will override these protections by assigning ServiceAccounts to SecurityContextConstraints that give high enough permissions.
+Without modifying ConfigConnector Operator container images, it deploys a workload which uses 1000 UID which is disallowed on OpenShift. We will override these protections by assigning ServiceAccounts to SecurityContextConstraints that give high enough permissions.
 
 SA names that needs anyuid SCC:
 - cnrm-webhook-manager
