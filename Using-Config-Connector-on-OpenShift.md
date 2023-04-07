@@ -134,6 +134,11 @@ allowedCapabilities: null
 ## [Configuring ConfigConnector](https://cloud.google.com/config-connector/docs/how-to/install-other-kubernetes#configuring)
 You can now follow the official documentation to configure ConfigConnector.
 
+## Monitoring for errors
+```
+oc get pods -n cnrm-system -oname | xargs -I {} -n 1 -P 10 sh -c "oc logs -f {} | grep --line-buffered error | sed \"s#^#{}: #\""
+```
+
 # Cleaup
 ```
 oc delete configconnector.core.cnrm.cloud.google.com/configconnector.core.cnrm.cloud.google.com # Delete ConfigConnector resource created in the previous step
