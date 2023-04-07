@@ -144,6 +144,9 @@ oc get pods -n cnrm-system -oname | xargs -I {} -n 1 -P 10 sh -c "oc logs -f {} 
 oc delete configconnector.core.cnrm.cloud.google.com/configconnector.core.cnrm.cloud.google.com # Delete ConfigConnector resource created in the previous step
 oc delete clusterrolebinding.rbac.authorization.k8s.io/openshift-configconnector-manager-rolebinding
 oc delete clusterrole.rbac.authorization.k8s.io/openshift-configconnector-manager-role
-oc delete namespace cnrm-system
-oc delete namespace configconnector-operator-system
+echo "Uninstalling"
+kubectl delete ConfigConnector configconnector.core.cnrm.cloud.google.com \
+    --wait=true && \
+kubectl delete -f operator-system/configconnector-operator.yaml  --wait=true && \
+echo "Config Connector Operator uninstalled"
 ```
